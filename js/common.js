@@ -1,7 +1,11 @@
 const STORE_KEY = "english8_final_review_v1_2";
 function readState(){try{return JSON.parse(localStorage.getItem(STORE_KEY))||{completed:[],scores:{},answers:{}}}catch(e){return {completed:[],scores:{},answers:{}}}}
 function saveState(s){localStorage.setItem(STORE_KEY,JSON.stringify(s))}
-function playTone(ok){
+// Audio files are stored in the repository root: /Sai1.mp3, /Sai2.mp3, /Sai3.mp3.
+const WRONG_AUDIO_BASE = new URL("../", document.currentScript.src);
+let lastWrongSound = -1;
+let wrongAudioPlayer = null;
+function playSynthTone(ok){
  try{
   const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
   const ctx=new Ctx(), now=ctx.currentTime;
@@ -9,6 +13,19 @@ function playTone(ok){
   notes.forEach((freq,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=ok?"sine":"triangle";o.frequency.value=freq;g.gain.setValueAtTime(.0001,now+i*.12);g.gain.exponentialRampToValueAtTime(.16,now+i*.12+.025);g.gain.exponentialRampToValueAtTime(.0001,now+i*.12+.19);o.connect(g);g.connect(ctx.destination);o.start(now+i*.12);o.stop(now+i*.12+.21)});
   setTimeout(()=>ctx.close(),700);
  }catch(e){}
+}
+function playTone(ok){
+ if(ok){playSynthTone(true);return}
+ let pick=Math.floor(Math.random()*3);
+ if(pick===lastWrongSound)pick=(pick+1+Math.floor(Math.random()*2))%3;
+ lastWrongSound=pick;
+ try{
+  if(wrongAudioPlayer){wrongAudioPlayer.pause();wrongAudioPlayer.currentTime=0}
+  wrongAudioPlayer=new Audio(new URL(`Sai${pick+1}.mp3`,WRONG_AUDIO_BASE).href);
+  wrongAudioPlayer.onerror=()=>playSynthTone(false);
+  const playback=wrongAudioPlayer.play();
+  if(playback&&typeof playback.catch==="function")playback.catch(()=>playSynthTone(false));
+ }catch(e){playSynthTone(false)}
 }
 function stageIndex(id){return STAGES.findIndex(x=>x.id===id)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}

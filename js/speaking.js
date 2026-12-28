@@ -8,8 +8,8 @@ const SPEAKING_TOPICS = {
    {name:"Making Paper Lanterns & Traditional Crafts",points:["Creative DIY activity","Colourful decorations","Keep a handmade gift"],r1:"I enjoy creative activities and making things with my hands.",r2:"We can make colourful decorations and keep a handmade gift.",action:"make paper lanterns and traditional crafts",with:"my friends"}
   ],
   turns:[
-   ["Good morning! What's your name?","My name's …","My name's [your name]."],
-   ["How are you today, and which class are you in?","I'm fine, thank you. I'm in class 8…","I'm fine, thank you. I'm in class 8[...]."],
+   ["Good morning! What's your name?","My name is …","My name is Phong."],
+   ["How are you today, and which class are you in?","I'm fine, thank you. I'm in class 8…","I'm fine, thank you. I'm in class 8D."],
    ["Now let's talk about your favourite weekend lifestyle. What time do you usually wake up on weekends?","On weekends, I usually wake up at …","On weekends, I usually wake up at 7:30 a.m."],
    ["Who do you usually spend your weekend with?","I usually spend my weekend with …","I usually spend my weekend with my family and friends."],
    ["Do you prefer indoor or outdoor activities? Why?","I prefer … activities because …","I prefer outdoor activities because they keep me healthy and help me reduce stress."],
@@ -26,7 +26,7 @@ const SPEAKING_TOPICS = {
    {name:"Attending an Online English Cultural Club",points:["Meet new friends","Practise English at home","Learn world customs"],r1:"I can meet new friends from different places.",r2:"I can practise English at home and learn about customs around the world.",action:"introduce myself and talk with new friends",with:"my family"}
   ],
   turns:[
-   ["Hello! What's your name?","My name's …","My name's [your name]."],
+   ["Hello! What's your name?","My name is … I'm in class 8…","My name is Phong, and I'm in class 8D."],
    ["How are you today? Are you ready for the speaking practice?","I'm fine, thank you. Yes, I'm ready!","I'm fine, thank you. Yes, I'm ready!"],
    ["Let's talk about your healthy habits and eating lifestyle. What do you usually eat for breakfast?","For breakfast, I usually eat …","For breakfast, I usually eat warm noodles or bread."],
    ["Do you prefer street food or home-cooked meals? Why?","I prefer … because …","I prefer home-cooked meals because they are fresher and healthier than street food."],

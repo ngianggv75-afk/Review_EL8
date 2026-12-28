@@ -21,7 +21,7 @@ const SPEAKING_TOPICS = {
  "802": {
   title:"Healthy Habits & Two-Day Family Holiday",
   options:[
-   {name:"Staying in a Mountain Stilt House",points:["Green terraced fields","Peaceful nature","Chat with local villagers"],r1:"The nature is peaceful and there are beautiful green terraced fields.",r2:"My family can chat with hospitable local villagers.",action:"take photos of the beautiful mountain view",with:"my family"},
+   {name:"Staying in a Mountain Stilt House",points:["Green terraced fields","Peaceful nature","Chat with local villagers"],r1:"The nature is peaceful with green terraced fields.",r2:"My family can chat with hospitable local villagers.",action:"take photos of the beautiful mountain view",with:"my family"},
    {name:"Joining a Spring Boat-Racing Festival",points:["Exciting races","Friendly crowds","Fresh local seafood"],r1:"The boat races are exciting and full of energy.",r2:"We can meet friendly people and enjoy fresh local seafood.",action:"watch the exciting boat races and try local seafood",with:"my family"},
    {name:"Attending an Online English Cultural Club",points:["Meet new friends","Practise English at home","Learn world customs"],r1:"I can meet new friends from different places.",r2:"I can practise English at home and learn about customs around the world.",action:"introduce myself and talk with new friends",with:"my family"}
   ],
@@ -41,10 +41,11 @@ const app=document.getElementById("speaking-app");
 let topicId="801",mode="guided",step=0,option=0,answers={},recognition=null;
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function topic(){return SPEAKING_TOPICS[topicId];}
-function answer(t){
+function answer(t,index){
+ const at=index===undefined?step:index;
  const o=topic().options[option];
- if(step===5)return "I choose Option "+(option+1)+", "+o.name.toLowerCase()+". First, "+o.r1.charAt(0).toLowerCase()+o.r1.slice(1)+" Second, "+o.r2.charAt(0).toLowerCase()+o.r2.slice(1);
- if(step===6)return topicId==="801"?"If I join it, I will "+o.action+" with "+o.with+".":"If we go there, I will first "+o.action+".";
+ if(at===5)return "I choose Option "+(option+1)+", "+o.name.toLowerCase()+". First, "+o.r1.charAt(0).toLowerCase()+o.r1.slice(1)+" Second, "+o.r2.charAt(0).toLowerCase()+o.r2.slice(1);
+ if(at===6)return topicId==="801"?"If I join it, I will "+o.action+" with "+o.with+".":"If we go there, I will first "+o.action+".";
  return t[2];
 }
 function say(text,role){

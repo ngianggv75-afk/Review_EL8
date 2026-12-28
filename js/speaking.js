@@ -1,6 +1,6 @@
 
 const SPEAKING_TOPICS = {
- "801": {
+ "1": {
   title:"Weekend Lifestyle & Traditional Culture Day",
   options:[
    {name:"Watching Ethnic Folk Dances & Gong Music",points:["Traditional costumes","Bamboo flute","Lively dancing"],r1:"I want to admire the colourful traditional costumes and hear the bamboo flute.",r2:"Folk dancing is lively and teaches us about ethnic cultures.",action:"take photos and clap along",with:"my classmates"},
@@ -18,7 +18,7 @@ const SPEAKING_TOPICS = {
    ["Thank you very much! You did a great job today. Goodbye!","Thank you, teacher. Goodbye!","Thank you, teacher. Goodbye!"]
   ]
  },
- "802": {
+ "2": {
   title:"Healthy Habits & Two-Day Family Holiday",
   options:[
    {name:"Staying in a Mountain Stilt House",points:["Green terraced fields","Peaceful nature","Chat with local villagers"],r1:"The nature is peaceful with green terraced fields.",r2:"My family can chat with hospitable local villagers.",action:"take photos of the beautiful mountain view",with:"my family"},
@@ -38,14 +38,14 @@ const SPEAKING_TOPICS = {
  }
 };
 const app=document.getElementById("speaking-app");
-let topicId="801",mode="guided",step=0,option=0,answers={},recognition=null;
+let topicId="1",mode="guided",step=0,option=0,answers={},recognition=null;
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function topic(){return SPEAKING_TOPICS[topicId];}
 function answer(t,index){
  const at=index===undefined?step:index;
  const o=topic().options[option];
  if(at===5)return "I choose Option "+(option+1)+", "+o.name.toLowerCase()+". First, "+(o.r1.charAt(0)==="I"?"I":o.r1.charAt(0).toLowerCase())+o.r1.slice(1)+" Second, "+o.r2.charAt(0).toLowerCase()+o.r2.slice(1);
- if(at===6)return topicId==="801"?"If I join it, I will "+o.action+" with "+o.with+".":"If we go there, I will first "+o.action+".";
+ if(at===6)return topicId==="1"?"If I join it, I will "+o.action+" with "+o.with+".":"If we go there, I will first "+o.action+".";
  return t[2];
 }
 function say(text,role){
@@ -65,7 +65,7 @@ function render(){
  let opts=topic().options.map(function(x,i){return '<button class="sp-option '+(i===option?'selected':'')+'" data-option="'+i+'"><span class="sp-option-tag">OPTION '+(i+1)+'</span><strong>'+esc(x.name)+'</strong><ul>'+x.points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul></button>';}).join("");
  let modes=['guided','model','exam'].map(function(m){return '<button class="sp-mode '+(mode===m?'active':'')+'" data-mode="'+m+'">'+({guided:"📘 Guided Practice",model:"🔊 Model Conversation",exam:"🎤 Exam Simulation"}[m])+'</button>';}).join("");
  const show=mode!=="exam";
- app.innerHTML='<div class="panel sp-panel"><div class="topline"><a class="btn secondary" href="../index.html">← Home</a><span class="pill">SPEAKING • '+topicId+'</span></div><header><div class="school">ENGLISH REVIEW • SCHOOL YEAR 2026–2027</div><h1 class="brand">ENGLISH 8 – FINAL SEMESTER</h1><div class="mascot">🐰</div><div class="sp-kicker">SPEAKING PRACTICE</div><h2 class="sp-heading">'+esc(topic().title)+'</h2><p class="subtitle">Exam code '+topicId+'</p></header><div class="sp-modes">'+modes+'</div><div class="sp-topic-switch"><button class="'+(topicId==="801"?"active":"")+'" data-topic="801">Mã đề 801</button><button class="'+(topicId==="802"?"active":"")+'" data-topic="802">Mã đề 802</button></div><h3 class="sp-section-title">Phase 2 – Choose one option</h3><div class="sp-options">'+opts+'</div><div class="sp-progress"><div><b>Conversation</b><span>Turn '+(step+1)+'/8</span></div><div class="progress"><span style="width:'+((step+1)/8*100)+'%"></span></div></div><section class="sp-dialogue"><div class="sp-speaker teacher"><span class="sp-avatar">👩‍🏫</span><div><small>TEACHER</small><p>'+esc(t[0])+'</p><button class="sp-listen" id="sp-listen-teacher">🔊 Listen to teacher</button></div></div><div class="sp-speaker student"><span class="sp-avatar">🧑‍🎓</span><div><small>YOUR TURN</small><p class="sp-cue">'+esc(t[1])+'</p>'+(show?'<div class="sp-model"><b>Suggested answer</b><p>'+esc(model)+'</p><button class="sp-listen" id="sp-listen-model">🔊 Listen to model answer</button></div>':'<div class="sp-exam-note">Exam mode: model answers are hidden. Answer in your own words, then compare after finishing.</div>')+'<textarea id="sp-answer" rows="3" placeholder="Type your answer, or use the microphone…">'+esc(value)+'</textarea><div class="sp-actions"><button class="btn" id="sp-save">Save my answer</button><button class="btn secondary" id="sp-mic">🎤 Speak with microphone</button><button class="btn secondary" id="sp-stop">Stop audio</button></div><p class="sp-mic-status" id="sp-status">Microphone practice depends on browser support and permission.</p></div></div></section><div class="sp-nav"><button class="btn secondary" id="sp-prev" '+(step===0?'disabled':'')+'>← Previous</button><button class="btn pink" id="sp-script">View full model conversation</button><button class="btn" id="sp-next">'+(step===7?'Finish practice':'Next turn →')+'</button></div><div id="sp-review"></div></div><div class="footer">🐰 Practise speaking confidently, one conversation at a time!</div>';
+ app.innerHTML='<div class="panel sp-panel"><div class="topline"><a class="btn secondary" href="../index.html">← Home</a><span class="pill">SPEAKING • '+topicId+'</span></div><header><div class="school">ENGLISH REVIEW • SCHOOL YEAR 2026–2027</div><h1 class="brand">ENGLISH 8 – FINAL SEMESTER</h1><div class="mascot">🐰</div><div class="sp-kicker">SPEAKING PRACTICE</div><h2 class="sp-heading">'+esc(topic().title)+'</h2><p class="subtitle">Đề '+topicId+'</p></header><div class="sp-modes">'+modes+'</div><div class="sp-topic-switch"><button class="'+(topicId==="1"?"active":"")+'" data-topic="1">Đề 1</button><button class="'+(topicId==="2"?"active":"")+'" data-topic="2">Đề 2</button></div><h3 class="sp-section-title">Phase 2 – Choose one option</h3><div class="sp-options">'+opts+'</div><div class="sp-progress"><div><b>Conversation</b><span>Turn '+(step+1)+'/8</span></div><div class="progress"><span style="width:'+((step+1)/8*100)+'%"></span></div></div><section class="sp-dialogue"><div class="sp-speaker teacher"><span class="sp-avatar">👩‍🏫</span><div><small>TEACHER</small><p>'+esc(t[0])+'</p><button class="sp-listen" id="sp-listen-teacher">🔊 Listen to teacher</button></div></div><div class="sp-speaker student"><span class="sp-avatar">🧑‍🎓</span><div><small>YOUR TURN</small><p class="sp-cue">'+esc(t[1])+'</p>'+(show?'<div class="sp-model"><b>Suggested answer</b><p>'+esc(model)+'</p><button class="sp-listen" id="sp-listen-model">🔊 Listen to model answer</button></div>':'<div class="sp-exam-note">Exam mode: model answers are hidden. Answer in your own words, then compare after finishing.</div>')+'<textarea id="sp-answer" rows="3" placeholder="Type your answer, or use the microphone…">'+esc(value)+'</textarea><div class="sp-actions"><button class="btn" id="sp-save">Save my answer</button><button class="btn secondary" id="sp-mic">🎤 Speak with microphone</button><button class="btn secondary" id="sp-stop">Stop audio</button></div><p class="sp-mic-status" id="sp-status">Microphone practice depends on browser support and permission.</p></div></div></section><div class="sp-nav"><button class="btn secondary" id="sp-prev" '+(step===0?'disabled':'')+'>← Previous</button><button class="btn pink" id="sp-script">View full model conversation</button><button class="btn" id="sp-next">'+(step===7?'Finish practice':'Next turn →')+'</button></div><div id="sp-review"></div></div><div class="footer">🐰 Practise speaking confidently, one conversation at a time!</div>';
  app.querySelectorAll("[data-topic]").forEach(b=>b.onclick=()=>{stop();topicId=b.dataset.topic;step=0;option=0;answers={};render();});
  app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{stop();mode=b.dataset.mode;render();if(mode==="model")fullScript();});
  app.querySelectorAll("[data-option]").forEach(b=>b.onclick=()=>{option=Number(b.dataset.option);render();});
@@ -91,7 +91,7 @@ function summary(){
 }
 function fullScript(){
  const lines=topic().turns.map(function(t,i){return '<div class="sp-script-line"><b>Teacher:</b> '+esc(t[0])+'<br><b>Student:</b> '+esc(answer(t,i))+'<button class="sp-listen" data-play="'+i+'">🔊 Play student answer</button></div>';}).join("");
- document.getElementById("sp-review").innerHTML='<section class="sp-summary"><h3>Full model conversation – '+topicId+'</h3><p>Listen to each student response and practise saying it aloud.</p>'+lines+'<button class="btn secondary" id="sp-close">Close</button></section>';
+ document.getElementById("sp-review").innerHTML='<section class="sp-summary"><h3>Full model conversation – Đề '+topicId+'</h3><p>Listen to each student response and practise saying it aloud.</p>'+lines+'<button class="btn secondary" id="sp-close">Close</button></section>';
  document.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>say(answer(topic().turns[Number(b.dataset.play)],Number(b.dataset.play)),"student"));
  document.getElementById("sp-close").onclick=()=>document.getElementById("sp-review").innerHTML="";
 }

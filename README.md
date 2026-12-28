@@ -16,10 +16,11 @@ Workflow nằm tại `.github/workflows/pages.yml` và tự triển khai mỗi k
 
 ## Cấu trúc
 - `index.html`: trang chủ/hành trình.
-- `parts/`: 7 trang module.
-- `css/style.css`: giao diện responsive.
+- `parts/`: 7 trang ôn tập kiến thức và `speaking.html` cho luyện nói theo mã đề 801/802.
+- `css/style.css`: giao diện responsive cho các chặng và Speaking Practice.
 - `js/data.js`: câu hỏi, đáp án, giải thích và bản dịch.
 - `js/common.js`: điều hướng, chấm điểm, lưu tiến trình và âm thanh.
+- `js/speaking.js`: Guided Practice, Model Conversation và Exam Simulation; hỗ trợ đọc lời thoại và nhận dạng giọng nói nếu trình duyệt cho phép.
 
 ## Ghi chú
 - Tiến trình lưu bằng LocalStorage trên trình duyệt hiện tại; tiến trình không tự đồng bộ giữa các thiết bị.

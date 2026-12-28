@@ -85,8 +85,11 @@ function say(text,role){
  window.speechSynthesis.cancel();
  const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.93;u.pitch=role==="teacher"?.88:1.16;
  const voices=window.speechSynthesis.getVoices().filter(v=>/^en(-|_)/i.test(v.lang));
- const female=voices.find(v=>/female|samantha|zira|aria|jenny|susan|karen|victoria|ava|emma/i.test(v.name));
- const male=voices.find(v=>/male|david|mark|guy|daniel|alex|andrew|brian/i.test(v.name));
+ // "female" contains the substring "male"; exclude female voices before matching male labels.
+ const femalePattern=/\b(female|samantha|zira|aria|jenny|susan|karen|victoria|ava|emma|siri female)\b/i;
+ const malePattern=/\b(male|david|mark|guy|daniel|alex|andrew|brian|aaron|tom|james|matthew|ryan)\b/i;
+ const female=voices.find(v=>femalePattern.test(v.name+" "+v.voiceURI));
+ const male=voices.find(v=>!femalePattern.test(v.name+" "+v.voiceURI)&&malePattern.test(v.name+" "+v.voiceURI));
  if(role==="teacher"&&male)u.voice=male;
  if(role==="student"&&female)u.voice=female;
  document.querySelectorAll(".sp-character").forEach(el=>el.classList.toggle("speaking",el.classList.contains(role==="teacher"?"teacher-character":"student-character")));

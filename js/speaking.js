@@ -62,15 +62,17 @@ function studentVi(index){
 function say(text,role){
  if(!window.speechSynthesis){alert("Trình duyệt chưa hỗ trợ đọc văn bản.");return;}
  window.speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.93;u.pitch=role==="teacher"?1.04:1.12;
+ const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.93;u.pitch=role==="teacher"?.88:1.16;
  const voices=window.speechSynthesis.getVoices().filter(v=>/^en(-|_)/i.test(v.lang));
  const female=voices.find(v=>/female|samantha|zira|aria|jenny|susan|karen|victoria|ava|emma/i.test(v.name));
  const male=voices.find(v=>/male|david|mark|guy|daniel|alex|andrew|brian/i.test(v.name));
  if(role==="teacher"&&male)u.voice=male;
  if(role==="student"&&female)u.voice=female;
+ document.querySelectorAll(".sp-character").forEach(el=>el.classList.toggle("speaking",el.classList.contains(role==="teacher"?"teacher-character":"student-character")));
+ u.onend=()=>document.querySelectorAll(".sp-character").forEach(el=>el.classList.remove("speaking"));
  window.speechSynthesis.speak(u);
 }
-function stop(){if(window.speechSynthesis)window.speechSynthesis.cancel();if(recognition)try{recognition.stop();}catch(e){}}
+function stop(){if(window.speechSynthesis)window.speechSynthesis.cancel();document.querySelectorAll(".sp-character").forEach(el=>el.classList.remove("speaking"));if(recognition)try{recognition.stop();}catch(e){}}
 function render(){
  const t=topic().turns[step],o=topic().options[option],model=answer(t),value=answers[step]||"";
  let opts=topic().options.map(function(x,i){return '<button class="sp-option '+(i===option?'selected':'')+'" data-option="'+i+'"><span class="sp-option-tag">OPTION '+(i+1)+'</span><strong>'+esc(x.name)+'</strong><ul>'+x.points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul></button>';}).join("");
@@ -95,7 +97,7 @@ function mic(){
  try{if(recognition)recognition.stop();recognition=new SR();recognition.lang="en-US";recognition.interimResults=true;status.textContent="Listening… Please speak in English.";recognition.onresult=function(e){let s="";for(let i=e.resultIndex;i<e.results.length;i++)s+=e.results[i][0].transcript;document.getElementById("sp-answer").value=s;};recognition.onerror=function(e){status.textContent="Microphone: "+e.error+". You can type your answer instead.";};recognition.onend=function(){status.textContent="Speech capture finished. Edit the transcript and save it.";};recognition.start();}catch(e){status.textContent="Could not start the microphone. Check browser permission.";}
 }
 function summary(){
- const review=topic().turns.map(function(t,i){return '<div class="sp-review-item"><b>'+(i+1)+'. Teacher: '+esc(t[0])+'</b><p><span>Your answer:</span> '+esc(answers[i]||"(Not answered)")+'</p><p><span>Suggested answer:</span> '+esc(answer(t,i))+'</p></div>';}).join("");
+ const review=topic().turns.map(function(t,i){return '<div class="sp-review-item"><b>'+(i+1)+'. Teacher: '+esc(t[0])+'</b><p class="sp-line-vi">'+esc(teacherVi(i))+'</p><p><b>Lan Anh:</b> '+esc(answers[i]||"(Not answered)")+'</p><p><span>Suggested answer:</span> '+esc(answer(t,i))+'</p><p class="sp-line-vi">'+esc(studentVi(i))+'</p></div>';}).join("");
  document.getElementById("sp-review").innerHTML='<section class="sp-summary"><h3>🎉 Practice completed!</h3><p>Compare your answers with the suggested responses. This tool supports self-practice; it does not automatically grade pronunciation.</p>'+review+'<button class="btn" id="sp-restart">Practise again</button></section>';
  document.getElementById("sp-restart").onclick=()=>{step=0;answers={};render();};
  document.getElementById("sp-review").scrollIntoView({behavior:"smooth",block:"start"});

@@ -84,15 +84,15 @@ function mic(){
  try{if(recognition)recognition.stop();recognition=new SR();recognition.lang="en-US";recognition.interimResults=true;status.textContent="Listening… Please speak in English.";recognition.onresult=function(e){let s="";for(let i=e.resultIndex;i<e.results.length;i++)s+=e.results[i][0].transcript;document.getElementById("sp-answer").value=s;};recognition.onerror=function(e){status.textContent="Microphone: "+e.error+". You can type your answer instead.";};recognition.onend=function(){status.textContent="Speech capture finished. Edit the transcript and save it.";};recognition.start();}catch(e){status.textContent="Could not start the microphone. Check browser permission.";}
 }
 function summary(){
- const review=topic().turns.map(function(t,i){return '<div class="sp-review-item"><b>'+(i+1)+'. Teacher: '+esc(t[0])+'</b><p><span>Your answer:</span> '+esc(answers[i]||"(Not answered)")+'</p><p><span>Suggested answer:</span> '+esc(answer(t))+'</p></div>';}).join("");
+ const review=topic().turns.map(function(t,i){return '<div class="sp-review-item"><b>'+(i+1)+'. Teacher: '+esc(t[0])+'</b><p><span>Your answer:</span> '+esc(answers[i]||"(Not answered)")+'</p><p><span>Suggested answer:</span> '+esc(answer(t,i))+'</p></div>';}).join("");
  document.getElementById("sp-review").innerHTML='<section class="sp-summary"><h3>🎉 Practice completed!</h3><p>Compare your answers with the suggested responses. This tool supports self-practice; it does not automatically grade pronunciation.</p>'+review+'<button class="btn" id="sp-restart">Practise again</button></section>';
  document.getElementById("sp-restart").onclick=()=>{step=0;answers={};render();};
  document.getElementById("sp-review").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function fullScript(){
- const lines=topic().turns.map(function(t,i){return '<div class="sp-script-line"><b>Teacher:</b> '+esc(t[0])+'<br><b>Student:</b> '+esc(answer(t))+'<button class="sp-listen" data-play="'+i+'">🔊 Play student answer</button></div>';}).join("");
+ const lines=topic().turns.map(function(t,i){return '<div class="sp-script-line"><b>Teacher:</b> '+esc(t[0])+'<br><b>Student:</b> '+esc(answer(t,i))+'<button class="sp-listen" data-play="'+i+'">🔊 Play student answer</button></div>';}).join("");
  document.getElementById("sp-review").innerHTML='<section class="sp-summary"><h3>Full model conversation – '+topicId+'</h3><p>Listen to each student response and practise saying it aloud.</p>'+lines+'<button class="btn secondary" id="sp-close">Close</button></section>';
- document.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>say(answer(topic().turns[Number(b.dataset.play)]),"student"));
+ document.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>say(answer(topic().turns[Number(b.dataset.play)],Number(b.dataset.play)),"student"));
  document.getElementById("sp-close").onclick=()=>document.getElementById("sp-review").innerHTML="";
 }
 document.addEventListener("DOMContentLoaded",function(){if(app)render();});
